@@ -194,7 +194,17 @@ export function PublicFooter({
 
       <div className="border-t border-line">
         <div className="max-w-6xl mx-auto px-6 sm:px-8 py-5 flex flex-wrap items-center justify-between gap-3 text-xs text-stone">
-          <p>{t.copyright(year)}</p>
+          <p>
+            {t.copyright(year)} ·{" "}
+            <a
+              href="https://www.bytriad.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hover:text-ink"
+            >
+              By Triad - Zhvillim dhe Marketing Dixhital
+            </a>
+          </p>
           <nav className="flex items-center gap-3">
             <Link href="/" className="hover:text-ink">
               {t.albaniaLabel}
