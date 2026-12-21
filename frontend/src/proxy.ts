@@ -79,8 +79,13 @@ function isAllowed(pathname: string): boolean {
   return BACKEND_CONFIGURED && BACKEND_ROUTES.some((re) => re.test(path));
 }
 
+// Query parameters only the old WordPress install used (e.g. /?page_id=711).
+const WORDPRESS_PARAMS = ["page_id", "p", "post_type", "cat"];
+
 export default function proxy(request: NextRequest) {
-  if (isAllowed(request.nextUrl.pathname)) return NextResponse.next();
+  const { pathname, searchParams } = request.nextUrl;
+  const wordpressUrl = WORDPRESS_PARAMS.some((name) => searchParams.has(name));
+  if (!wordpressUrl && isAllowed(pathname)) return NextResponse.next();
   return new NextResponse("410 Gone", {
     status: 410,
     headers: {
