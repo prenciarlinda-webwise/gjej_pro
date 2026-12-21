@@ -176,7 +176,14 @@ export const SITE = {
   tagline: "Profesionistë për ju",
   description:
     "Platforma më e madhe shqiptare për të gjetur mjeshtër dhe profesionistë të verifikuar: elektricistë, hidraulikë, bravandreqës, pastrues e shumë të tjerë.",
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3002",
+  // Production builds must never emit localhost in canonicals, hreflang,
+  // robots.txt or the sitemap, so fall back to the live host when the env
+  // var is missing there.
+  url:
+    process.env.NEXT_PUBLIC_SITE_URL ??
+    (process.env.NODE_ENV === "production"
+      ? "https://www.gjejpro.com"
+      : "http://localhost:3002"),
   // The only locale actually served today. Content is Albanian-language,
   // targeted at Albania; use this (not a bare "sq") anywhere a BCP-47 tag
   // is needed (html lang, og:locale, hreflang).

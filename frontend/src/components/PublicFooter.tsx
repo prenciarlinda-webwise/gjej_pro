@@ -197,12 +197,12 @@ export function PublicFooter({
           <p>
             {t.copyright(year)} ·{" "}
             <a
-              href="https://www.bytriad.com/"
+              href="https://www.klikoom.com/"
               target="_blank"
               rel="noopener noreferrer"
               className="hover:text-ink"
             >
-              By Triad - Zhvillim dhe Marketing Dixhital
+              By Klikoom
             </a>
           </p>
           <nav className="flex items-center gap-3">
